@@ -3,11 +3,8 @@ import '../localization/app_localizations.dart';
 import '../localization/language_controller.dart';
 import 'leave_screen.dart';
 import 'login.dart';
-<<<<<<< HEAD
 import 'notices_screen.dart';
-=======
 import 'profile_screen.dart';
->>>>>>> origin/master
 
 /// HRMS home screen: slide to check in/out + quick apply buttons.
 class HrmsHomeScreen extends StatefulWidget {
@@ -356,7 +353,6 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
         final item = items[index];
 
         return InkWell(
-<<<<<<< HEAD
           onTap: () {
             if (index == 5) {
               Navigator.push(
@@ -367,23 +363,12 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
             }
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('${item['title']} module opened'),
+                content: Text('${item.title} tapped'),
                 duration: const Duration(seconds: 1),
               ),
             );
           },
-=======
-          onTap: item.onTap ??
-              () {
-                // TODO: navigate to the matching screen
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('${item.title} opened'),
-                    duration: const Duration(seconds: 1),
-                  ),
-                );
-              },
->>>>>>> origin/master
+          
           borderRadius: BorderRadius.circular(12),
           child: Container(
             decoration: BoxDecoration(

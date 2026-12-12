@@ -49,8 +49,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.19.1"
-<<<<<<< HEAD
-=======
   cross_file:
     dependency: transitive
     description:
@@ -59,7 +57,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.3.5+5"
->>>>>>> origin/master
   cupertino_icons:
     dependency: "direct main"
     description:
@@ -160,8 +157,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-<<<<<<< HEAD
-=======
   http:
     dependency: transitive
     description:
@@ -242,7 +237,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.2.2"
->>>>>>> origin/master
   intl:
     dependency: "direct main"
     description:
@@ -323,8 +317,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.18.0"
-<<<<<<< HEAD
-=======
   mime:
     dependency: transitive
     description:
@@ -333,7 +325,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
->>>>>>> origin/master
   package_config:
     dependency: transitive
     description:
@@ -499,8 +490,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.11"
-<<<<<<< HEAD
-=======
   typed_data:
     dependency: transitive
     description:
@@ -509,7 +498,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
->>>>>>> origin/master
   vector_math:
     dependency: transitive
     description:
