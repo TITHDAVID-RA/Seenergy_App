@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../localization/app_localizations.dart';
 import '../localization/language_controller.dart';
 import 'login.dart';
+import 'notices_screen.dart';
 
 /// Full-featured HRMS (Human Resource Management System) Dashboard screen.
 class HrmsHomeScreen extends StatefulWidget {
@@ -482,6 +483,13 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
 
         return InkWell(
           onTap: () {
+            if (index == 5) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const NoticesScreen()),
+              );
+              return;
+            }
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text('${item['title']} module opened'),

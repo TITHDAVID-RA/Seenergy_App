@@ -69,6 +69,41 @@ class AppLocalizations {
       'logoutConfirm': 'Do you want to log out?',
       'logout': 'Log Out',
       'cancel': 'Cancel',
+
+      // Notice / Announcement Strings
+      'notices': 'Notices',
+      'allNotices': 'All',
+      'urgent': 'Urgent',
+      'hrPolicy': 'HR Policy',
+      'holiday': 'Holiday',
+      'event': 'Event',
+      'general': 'General',
+      'searchNotices': 'Search notices...',
+      'markAllRead': 'Mark all as read',
+      'allReadSuccess': 'All notices marked as read',
+      'pinnedNotice': 'Pinned Announcement',
+      'acknowledged': 'Acknowledged',
+      'acknowledgeBtn': 'I have read and acknowledged',
+      'createNotice': 'Create Notice',
+      'noticeTitle': 'Notice Title',
+      'noticeContent': 'Notice Content',
+      'noticeCategory': 'Category',
+      'noticePriority': 'Priority',
+      'publishNotice': 'Publish Notice',
+      'noticeCreatedSuccess': 'Notice published successfully',
+      'noNoticesFound': 'No notices found',
+      'attachments': 'Attachments',
+      'downloadAttachment': 'Download',
+      'pinToTop': 'Pin to top',
+      'requiresAcknowledge': 'Requires Employee Acknowledgment',
+      'urgentNoticeTag': 'URGENT',
+      'pinnedTag': 'PINNED',
+      'viewDetails': 'View Details',
+      'targetAudience': 'Audience',
+      'allEmployees': 'All Employees',
+      'urgentFilter': 'Urgent',
+      'fillRequiredFields': 'Please fill in all required fields',
+      'attachmentDownloaded': 'Attachment downloaded',
     },
     'km': {
       // Login Strings
@@ -119,6 +154,41 @@ class AppLocalizations {
       'logoutConfirm': 'តើអ្នកពិតជាចង់ចាកចេញមែនទេ?',
       'logout': 'ចាកចេញ',
       'cancel': 'បោះបង់',
+
+      // Notice / Announcement Strings
+      'notices': 'សេចក្តីជូនដំណឹង',
+      'allNotices': 'ទាំងអស់',
+      'urgent': 'បន្ទាន់',
+      'hrPolicy': 'គោលការណ៍ HR',
+      'holiday': 'ថ្ងៃឈប់សម្រាក',
+      'event': 'ព្រឹត្តិការណ៍',
+      'general': 'ទូទៅ',
+      'searchNotices': 'ស្វែងរកសេចក្តីជូនដំណឹង...',
+      'markAllRead': 'កំណត់ថាបានអានទាំងអស់',
+      'allReadSuccess': 'បានកំណត់ថាបានអានសេចក្តីជូនដំណឹងទាំងអស់',
+      'pinnedNotice': 'សេចក្តីជូនដំណឹងសំខាន់',
+      'acknowledged': 'បានទទួលស្គាល់រួចរាល់',
+      'acknowledgeBtn': 'ខ្ញុំបានអាន និងយល់ព្រម',
+      'createNotice': 'បង្កើតសេចក្តីជូនដំណឹង',
+      'noticeTitle': 'ចំណងជើងសេចក្តីជូនដំណឹង',
+      'noticeContent': 'ខ្លឹមសារសេចក្តីជូនដំណឹង',
+      'noticeCategory': 'ប្រភេទ',
+      'noticePriority': 'កម្រិតអាទិភាព',
+      'publishNotice': 'ផ្សព្វផ្សាយសេចក្តីជូនដំណឹង',
+      'noticeCreatedSuccess': 'បានផ្សព្វផ្សាយសេចក្តីជូនដំណឹងដោយជោគជ័យ',
+      'noNoticesFound': 'មិនមានសេចក្តីជូនដំណឹងទេ',
+      'attachments': 'ឯកសារភ្ជាប់',
+      'downloadAttachment': 'ទាញយក',
+      'pinToTop': 'ខ្ទាស់ទៅលើគេ',
+      'requiresAcknowledge': 'ទាមទារឱ្យបុគ្គលិកបញ្ជាក់ការអាន',
+      'urgentNoticeTag': 'បន្ទាន់',
+      'pinnedTag': 'សំខាន់',
+      'viewDetails': 'មើលលម្អិត',
+      'targetAudience': 'អ្នកទទួល',
+      'allEmployees': 'បុគ្គលិកទាំងអស់',
+      'urgentFilter': 'បន្ទាន់',
+      'fillRequiredFields': 'សូមបំពេញព័ត៌មានដែលចាំបាច់',
+      'attachmentDownloaded': 'បានទាញយកឯកសារភ្ជាប់',
     },
   };
 
@@ -176,6 +246,41 @@ class AppLocalizations {
   String get logoutConfirm => _get('logoutConfirm');
   String get logout => _get('logout');
   String get cancel => _get('cancel');
+
+  // Notice Getters
+  String get notices => _get('notices');
+  String get allNotices => _get('allNotices');
+  String get urgent => _get('urgent');
+  String get hrPolicy => _get('hrPolicy');
+  String get holiday => _get('holiday');
+  String get event => _get('event');
+  String get general => _get('general');
+  String get searchNotices => _get('searchNotices');
+  String get markAllRead => _get('markAllRead');
+  String get allReadSuccess => _get('allReadSuccess');
+  String get pinnedNotice => _get('pinnedNotice');
+  String get acknowledged => _get('acknowledged');
+  String get acknowledgeBtn => _get('acknowledgeBtn');
+  String get createNotice => _get('createNotice');
+  String get noticeTitle => _get('noticeTitle');
+  String get noticeContent => _get('noticeContent');
+  String get noticeCategory => _get('noticeCategory');
+  String get noticePriority => _get('noticePriority');
+  String get publishNotice => _get('publishNotice');
+  String get noticeCreatedSuccess => _get('noticeCreatedSuccess');
+  String get noNoticesFound => _get('noNoticesFound');
+  String get attachments => _get('attachments');
+  String get downloadAttachment => _get('downloadAttachment');
+  String get pinToTop => _get('pinToTop');
+  String get requiresAcknowledge => _get('requiresAcknowledge');
+  String get urgentNoticeTag => _get('urgentNoticeTag');
+  String get pinnedTag => _get('pinnedTag');
+  String get viewDetails => _get('viewDetails');
+  String get targetAudience => _get('targetAudience');
+  String get allEmployees => _get('allEmployees');
+  String get urgentFilter => _get('urgentFilter');
+  String get fillRequiredFields => _get('fillRequiredFields');
+  String get attachmentDownloaded => _get('attachmentDownloaded');
 }
 
 class _AppLocalizationsDelegate
