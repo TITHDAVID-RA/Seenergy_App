@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../localization/app_localizations.dart';
 import '../localization/language_controller.dart';
+import 'leave_screen.dart';
 import 'login.dart';
+import 'profile_screen.dart';
 
 /// HRMS home screen: slide to check in/out + quick apply buttons.
 class HrmsHomeScreen extends StatefulWidget {
@@ -224,7 +226,13 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
       ),
       child: Column(
         children: [
-          Row(
+          InkWell(
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => ProfileScreen()),
+            ),
+            borderRadius: BorderRadius.circular(12),
+            child: Row(
             children: [
               CircleAvatar(
                 radius: 26,
@@ -271,7 +279,9 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
                   ],
                 ),
               ),
+              const Icon(Icons.chevron_right_rounded, color: Colors.white70),
             ],
+          ),
           ),
           const SizedBox(height: 16),
           const Divider(color: Colors.white24, height: 1),
@@ -314,7 +324,15 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
   Widget _buildApplyGrid(AppLocalizations l10n) {
     final items = <_ApplyItem>[
       _ApplyItem(l10n.moduleAttendance, Icons.fingerprint_rounded, const Color(0xFF059669)),
-      _ApplyItem(l10n.moduleLeaves, Icons.beach_access_outlined, const Color(0xFFD97706)),
+      _ApplyItem(
+        l10n.moduleLeaves,
+        Icons.beach_access_outlined,
+        const Color(0xFFD97706),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const LeaveScreen()),
+        ),
+      ),
       _ApplyItem('Overtime', Icons.more_time_rounded, const Color(0xFF7C3AED)),
       _ApplyItem('My Calendar', Icons.calendar_month_outlined, const Color(0xFF2563EB)),
       _ApplyItem(l10n.moduleAnnouncements, Icons.campaign_outlined, const Color(0xFF0284C7)),
@@ -334,15 +352,16 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
         final item = items[index];
 
         return InkWell(
-          onTap: () {
-            // TODO: navigate to the matching apply screen
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('${item.title} opened'),
-                duration: const Duration(seconds: 1),
-              ),
-            );
-          },
+          onTap: item.onTap ??
+              () {
+                // TODO: navigate to the matching screen
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('${item.title} opened'),
+                    duration: const Duration(seconds: 1),
+                  ),
+                );
+              },
           borderRadius: BorderRadius.circular(12),
           child: Container(
             decoration: BoxDecoration(
@@ -386,7 +405,8 @@ class _ApplyItem {
   final String title;
   final IconData icon;
   final Color color;
-  const _ApplyItem(this.title, this.icon, this.color);
+  final VoidCallback? onTap;
+  const _ApplyItem(this.title, this.icon, this.color, {this.onTap});
 }
 
 /// Slide-to-confirm control. Drag the thumb to the end to trigger [onCompleted].
