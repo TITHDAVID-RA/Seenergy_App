@@ -1,30 +1,51 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:seenergy_capital/localization/language_controller.dart';
 import 'package:seenergy_capital/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await LanguageController.instance.changeLanguage('en');
+  });
+
+  testWidgets('App renders login screen and switches language to Khmer', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Verify default English strings
+    expect(find.text('Sign In'), findsOneWidget);
+    expect(find.text('EMAIL ADDRESS *'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    // Switch to Khmer
+    await tester.tap(find.text('ខ្មែរ'));
+    await tester.pumpAndSettle();
+
+    // Verify Khmer strings
+    expect(find.text('ចូលគណនី'), findsWidgets);
+    expect(find.text('អាសយដ្ឋានអ៊ីមែល *'), findsOneWidget);
+  });
+
+  testWidgets('Logs in with test credentials and navigates to HRMS Dashboard', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    // Find and tap the Log In button
+    final loginButton = find.text('Log In');
+    expect(loginButton, findsOneWidget);
+    await tester.ensureVisible(loginButton);
+    await tester.tap(loginButton);
+
+    // Process the simulated network authentication delay
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Verify HRMS Dashboard elements
+    expect(find.text('HRMS'), findsOneWidget);
+    expect(find.text('Overview Today'), findsOneWidget);
+    expect(find.text('Total Staff'), findsOneWidget);
   });
 }
