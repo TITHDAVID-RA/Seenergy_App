@@ -3,7 +3,7 @@ import '../localization/app_localizations.dart';
 import '../localization/language_controller.dart';
 import 'login.dart';
 
-/// Full-featured HRMS (Human Resource Management System) Dashboard screen.
+/// HRMS home screen: slide to check in/out + quick apply buttons.
 class HrmsHomeScreen extends StatefulWidget {
   final String userEmail;
 
@@ -17,17 +17,14 @@ class HrmsHomeScreen extends StatefulWidget {
 }
 
 class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
-  bool _isClockedIn = true;
-  String _clockTime = '08:30 AM';
+  bool _isClockedIn = false;
+  String _clockTime = '';
 
-  void _toggleClockIn() {
+  void _onSlideCompleted() {
     setState(() {
       _isClockedIn = !_isClockedIn;
       if (_isClockedIn) {
-        final now = DateTime.now();
-        final hour = now.hour.toString().padLeft(2, '0');
-        final minute = now.minute.toString().padLeft(2, '0');
-        _clockTime = '$hour:$minute';
+        _clockTime = TimeOfDay.fromDateTime(DateTime.now()).format(context);
       }
     });
 
@@ -35,11 +32,12 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
       SnackBar(
         content: Text(
           _isClockedIn
-              ? 'Clocked In at $_clockTime'
-              : 'Clocked Out successfully',
+              ? 'Checked in at $_clockTime'
+              : 'Checked out successfully',
         ),
         duration: const Duration(seconds: 2),
-        backgroundColor: _isClockedIn ? const Color(0xFF10B981) : const Color(0xFF64748B),
+        backgroundColor:
+            _isClockedIn ? const Color(0xFF10B981) : const Color(0xFF64748B),
       ),
     );
   }
@@ -110,7 +108,7 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
                 borderRadius: BorderRadius.circular(4),
               ),
               child: const Text(
-                'HRMS',
+                'SEENERGY CAPITAL',
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
@@ -121,7 +119,6 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
           ],
         ),
         actions: [
-          // Top right language switcher
           _buildCompactLanguageSwitcher(),
           const SizedBox(width: 8),
           IconButton(
@@ -137,47 +134,12 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // --- USER PROFILE & ATTENDANCE CARD ---
+            // --- PROFILE + SLIDE TO CHECK IN ---
             _buildProfileBanner(l10n),
-            const SizedBox(height: 20),
-
-            // --- SECTION: KPI OVERVIEW STATS ---
-            Text(
-              l10n.quickStats,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF0F172A),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildStatsGrid(l10n),
             const SizedBox(height: 24),
 
-            // --- SECTION: HR MODULES ---
-            Text(
-              l10n.hrModules,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF0F172A),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildModulesGrid(l10n),
-            const SizedBox(height: 24),
-
-            // --- SECTION: RECENT ACTIVITY ---
-            Text(
-              l10n.recentActivity,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF0F172A),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildRecentActivityList(l10n),
+            // --- APPLY BUTTONS ---
+            _buildApplyGrid(l10n),
             const SizedBox(height: 20),
           ],
         ),
@@ -241,7 +203,7 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
     );
   }
 
-  /// Profile header with quick Clock-In button
+  /// Profile header with slide-to-check-in control
   Widget _buildProfileBanner(AppLocalizations l10n) {
     return Container(
       padding: const EdgeInsets.all(18),
@@ -313,163 +275,55 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
           ),
           const SizedBox(height: 16),
           const Divider(color: Colors.white24, height: 1),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
+
+          // Status text
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Icon(
-                    _isClockedIn ? Icons.check_circle_rounded : Icons.access_time_rounded,
-                    color: _isClockedIn ? const Color(0xFF34D399) : Colors.white70,
-                    size: 18,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    _isClockedIn
-                        ? '${l10n.clockedIn} ($_clockTime)'
-                        : l10n.clockIn,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
+              Icon(
+                _isClockedIn ? Icons.check_circle_rounded : Icons.access_time_rounded,
+                color: _isClockedIn ? const Color(0xFF34D399) : Colors.white70,
+                size: 18,
               ),
-              InkWell(
-                onTap: _toggleClockIn,
-                borderRadius: BorderRadius.circular(20),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    _isClockedIn ? 'Clock Out' : l10n.clockIn,
-                    style: TextStyle(
-                      color: _isClockedIn ? const Color(0xFFEF4444) : const Color(0xFF2563EB),
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+              const SizedBox(width: 6),
+              Text(
+                _isClockedIn ? 'Checked in ($_clockTime)' : 'Not checked in',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],
           ),
-        ],
-      ),
-    );
-  }
+          const SizedBox(height: 12),
 
-  /// 4 KPI Stat Cards
-  Widget _buildStatsGrid(AppLocalizations l10n) {
-    return Row(
-      children: [
-        Expanded(
-          child: _buildKpiCard(
-            title: l10n.totalEmployees,
-            value: '148',
-            icon: Icons.people_outline_rounded,
-            color: const Color(0xFF2563EB),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: _buildKpiCard(
-            title: l10n.attendanceRate,
-            value: '96%',
-            icon: Icons.check_circle_outline_rounded,
-            color: const Color(0xFF10B981),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: _buildKpiCard(
-            title: l10n.onLeave,
-            value: '6',
-            icon: Icons.flight_takeoff_rounded,
-            color: const Color(0xFFF59E0B),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: _buildKpiCard(
-            title: l10n.pendingApprovals,
-            value: '3',
-            icon: Icons.assignment_outlined,
-            color: const Color(0xFF8B5CF6),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildKpiCard({
-    required String title,
-    required String value,
-    required IconData icon,
-    required Color color,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-      ),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: color, size: 18),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: color,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 10,
-              color: Color(0xFF64748B),
-              fontWeight: FontWeight.w500,
-            ),
+          // Slide to check in / out. Key resets the thumb when state flips.
+          SlideToAction(
+            key: ValueKey(_isClockedIn),
+            label: _isClockedIn ? 'Slide to Check Out' : 'Slide to Check In',
+            thumbColor: _isClockedIn ? const Color(0xFFEF4444) : const Color(0xFF2563EB),
+            onCompleted: _onSlideCompleted,
           ),
         ],
       ),
     );
   }
 
-  /// Grid of HR Modules
-  Widget _buildModulesGrid(AppLocalizations l10n) {
-    final modules = [
-      {'title': l10n.moduleEmployees, 'icon': Icons.badge_outlined, 'color': const Color(0xFF2563EB)},
-      {'title': l10n.moduleAttendance, 'icon': Icons.calendar_today_outlined, 'color': const Color(0xFF059669)},
-      {'title': l10n.moduleLeaves, 'icon': Icons.beach_access_outlined, 'color': const Color(0xFFD97706)},
-      {'title': l10n.modulePayroll, 'icon': Icons.payments_outlined, 'color': const Color(0xFF7C3AED)},
-      {'title': l10n.modulePerformance, 'icon': Icons.trending_up_rounded, 'color': const Color(0xFFDC2626)},
-      {'title': l10n.moduleAnnouncements, 'icon': Icons.campaign_outlined, 'color': const Color(0xFF0284C7)},
+  /// Apply buttons: Attendance, Leave, Overtime, My Calendar, Notice
+  Widget _buildApplyGrid(AppLocalizations l10n) {
+    final items = <_ApplyItem>[
+      _ApplyItem(l10n.moduleAttendance, Icons.fingerprint_rounded, const Color(0xFF059669)),
+      _ApplyItem(l10n.moduleLeaves, Icons.beach_access_outlined, const Color(0xFFD97706)),
+      _ApplyItem('Overtime', Icons.more_time_rounded, const Color(0xFF7C3AED)),
+      _ApplyItem('My Calendar', Icons.calendar_month_outlined, const Color(0xFF2563EB)),
+      _ApplyItem(l10n.moduleAnnouncements, Icons.campaign_outlined, const Color(0xFF0284C7)),
     ];
 
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: modules.length,
+      itemCount: items.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
         crossAxisSpacing: 12,
@@ -477,14 +331,14 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
         childAspectRatio: 1.05,
       ),
       itemBuilder: (context, index) {
-        final item = modules[index];
-        final color = item['color'] as Color;
+        final item = items[index];
 
         return InkWell(
           onTap: () {
+            // TODO: navigate to the matching apply screen
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('${item['title']} module opened'),
+                content: Text('${item.title} opened'),
                 duration: const Duration(seconds: 1),
               ),
             );
@@ -502,15 +356,17 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.1),
+                    color: item.color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(item['icon'] as IconData, color: color, size: 22),
+                  child: Icon(item.icon, color: item.color, size: 22),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  item['title'] as String,
+                  item.title,
                   textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -524,86 +380,123 @@ class _HrmsHomeScreenState extends State<HrmsHomeScreen> {
       },
     );
   }
+}
 
-  /// Recent activity list
-  Widget _buildRecentActivityList(AppLocalizations l10n) {
-    final activities = [
-      {
-        'text': l10n.activity1,
-        'time': '10 mins ago',
-        'icon': Icons.beach_access_rounded,
-        'color': const Color(0xFFF59E0B),
-      },
-      {
-        'text': l10n.activity2,
-        'time': '1 hour ago',
-        'icon': Icons.account_balance_wallet_rounded,
-        'color': const Color(0xFF8B5CF6),
-      },
-      {
-        'text': l10n.activity3,
-        'time': '2 hours ago',
-        'icon': Icons.access_time_filled_rounded,
-        'color': const Color(0xFF10B981),
-      },
-    ];
+class _ApplyItem {
+  final String title;
+  final IconData icon;
+  final Color color;
+  const _ApplyItem(this.title, this.icon, this.color);
+}
 
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-      ),
-      child: ListView.separated(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: activities.length,
-        separatorBuilder: (context, index) => const Divider(color: Color(0xFFF1F5F9), height: 1),
-        itemBuilder: (context, index) {
-          final item = activities[index];
-          final color = item['color'] as Color;
+/// Slide-to-confirm control. Drag the thumb to the end to trigger [onCompleted].
+class SlideToAction extends StatefulWidget {
+  final String label;
+  final Color thumbColor;
+  final VoidCallback onCompleted;
 
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(item['icon'] as IconData, color: color, size: 16),
+  const SlideToAction({
+    super.key,
+    required this.label,
+    required this.thumbColor,
+    required this.onCompleted,
+  });
+
+  @override
+  State<SlideToAction> createState() => _SlideToActionState();
+}
+
+class _SlideToActionState extends State<SlideToAction> {
+  static const double _height = 56;
+  static const double _thumbSize = 48;
+  static const double _padding = 4;
+
+  double _drag = 0;
+  bool _dragging = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final maxDrag = constraints.maxWidth - _thumbSize - _padding * 2;
+        final progress = maxDrag <= 0 ? 0.0 : (_drag / maxDrag).clamp(0.0, 1.0);
+
+        return Container(
+          height: _height,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.2),
+            borderRadius: BorderRadius.circular(_height / 2),
+            border: Border.all(color: Colors.white24),
+          ),
+          child: Stack(
+            alignment: Alignment.centerLeft,
+            children: [
+              // Fill that follows the thumb
+              AnimatedContainer(
+                duration: _dragging ? Duration.zero : const Duration(milliseconds: 200),
+                width: _padding + _thumbSize + _drag,
+                height: _height,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(_height / 2),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item['text'] as String,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: Color(0xFF1E293B),
-                        ),
+              ),
+              // Label fades out as you slide
+              Center(
+                child: Opacity(
+                  opacity: 1 - progress,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: _thumbSize),
+                    child: Text(
+                      widget.label,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        item['time'] as String,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: Color(0xFF94A3B8),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
-              ],
-            ),
-          );
-        },
-      ),
+              ),
+              // Thumb
+              AnimatedPositioned(
+                duration: _dragging ? Duration.zero : const Duration(milliseconds: 200),
+                curve: Curves.easeOut,
+                left: _padding + _drag,
+                child: GestureDetector(
+                  onHorizontalDragStart: (_) => setState(() => _dragging = true),
+                  onHorizontalDragUpdate: (details) {
+                    setState(() {
+                      _drag = (_drag + details.delta.dx).clamp(0.0, maxDrag);
+                    });
+                  },
+                  onHorizontalDragEnd: (_) {
+                    final completed = _drag >= maxDrag * 0.85;
+                    setState(() {
+                      _dragging = false;
+                      _drag = completed ? maxDrag : 0;
+                    });
+                    if (completed) widget.onCompleted();
+                  },
+                  child: Container(
+                    width: _thumbSize,
+                    height: _thumbSize,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.chevron_right_rounded,
+                      color: widget.thumbColor,
+                      size: 30,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
